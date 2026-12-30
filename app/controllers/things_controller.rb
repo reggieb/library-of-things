@@ -1,0 +1,58 @@
+class ThingsController < ApplicationController
+  before_action :set_thing, only: %i[ show edit update destroy ]
+
+  # GET /things
+  def index
+    @things = Thing.all
+  end
+
+  # GET /things/1
+  def show
+  end
+
+  # GET /things/new
+  def new
+    @thing = Thing.new
+  end
+
+  # GET /things/1/edit
+  def edit
+  end
+
+  # POST /things
+  def create
+    @thing = Thing.new(thing_params)
+
+    if @thing.save
+      redirect_to @thing, notice: "Thing was successfully created."
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  # PATCH/PUT /things/1
+  def update
+    if @thing.update(thing_params)
+      redirect_to @thing, notice: "Thing was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  # DELETE /things/1
+  def destroy
+    @thing.destroy!
+    redirect_to things_path, notice: "Thing was successfully destroyed.", status: :see_other
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_thing
+      @thing = Thing.find(params.expect(:id))
+    end
+
+    # Only allow a list of trusted parameters through.
+    def thing_params
+      params.expect(thing: [ :name, :description, :status ])
+    end
+end
